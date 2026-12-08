@@ -1,5 +1,5 @@
 {
-  "next_index": 14,
+  "next_index": 15,
   "loop": true,
   "token_issued_at": "2026-11-07",
   "history": [
@@ -146,6 +146,15 @@
       "comment_id": "17944779078386110",
       "comment_error": "",
       "posted_at": "2026-12-02T08:15:00+00:00"
+    },
+    {
+      "week": 15,
+      "chapter": "관리자란 무엇인가",
+      "media_id": "18032438888873445",
+      "permalink": "https://www.instagram.com/p/DgtCIFtmJGv/",
+      "comment_id": "18032446196872146",
+      "comment_error": "",
+      "posted_at": "2026-12-08T22:04:01+00:00"
     }
   ],
   "reels_history": [
