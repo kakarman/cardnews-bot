@@ -1,5 +1,5 @@
 {
-  "next_index": 15,
+  "next_index": 16,
   "loop": true,
   "token_issued_at": "2026-11-07",
   "history": [
@@ -155,6 +155,15 @@
       "comment_id": "18032446196872146",
       "comment_error": "",
       "posted_at": "2026-12-08T22:04:01+00:00"
+    },
+    {
+      "week": 16,
+      "chapter": "때로는 악역이 되어야 하는 리더의 고뇌",
+      "media_id": "18062342234568114",
+      "permalink": "https://www.instagram.com/p/Dg_yZj3DTDT/",
+      "comment_id": "18116726834177314",
+      "comment_error": "",
+      "posted_at": "2026-12-16T04:52:09+00:00"
     }
   ],
   "reels_history": [
