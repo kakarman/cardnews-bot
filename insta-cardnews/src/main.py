@@ -396,14 +396,12 @@ def cmd_pack(args):
 
     if args.kind == "reels":
         import shutil
-        import video
+        import reels
         mp4 = os.path.join(outdir, f"w{week:02d}_reels.mp4")
         if os.path.exists(reel_path(week)):
             shutil.copyfile(reel_path(week), mp4)
         else:
-            cards = _render().render_post(
-                post, book, os.path.join(CARDS_DIR, f"w{week:02d}"))
-            video.build(cards, mp4)
+            reels.build(post, book, mp4)
 
         feed = next((h for h in reversed(state.get("history", []))
                      if h.get("week") == week), {})
@@ -420,6 +418,7 @@ def cmd_pack(args):
             "",
             "앱에서 릴스를 올릴 때 음악을 고르시면 됩니다.",
             "영상은 무음이라 고른 음악만 깔끔하게 들립니다.",
+            "커버는 영상 첫 화면을 그대로 쓰시면 됩니다.",
             "처음 몇 시간의 반응이 노출을 좌우하니 되도록 오늘 안에 올려주세요.",
         ]
         manual = [
@@ -618,7 +617,7 @@ def cmd_reel(args):
       ② post           : 카드뉴스 게시
       ③ reel           : 방금 올라간 회차의 릴스 게시
     """
-    import video
+    import reels
 
     book, posts = load()
     state = load_state()
@@ -632,9 +631,7 @@ def cmd_reel(args):
     mp4 = reel_path(week)
 
     if args.prepare or not os.path.exists(mp4):
-        cards = _render().render_post(
-            post, book, os.path.join(CARDS_DIR, f"w{week:02d}"))
-        video.build(cards, mp4)
+        reels.build(post, book, mp4)
     if args.prepare:
         log.info("WEEK %02d 릴스 영상 준비 완료 → %s", week, os.path.relpath(mp4, ROOT))
         return
@@ -691,7 +688,7 @@ def cmd_reel(args):
 
 def cmd_video(args):
     """릴스·쇼츠용 세로 영상(mp4) 생성."""
-    import video
+    import reels
 
     book, posts = load()
     state = load_state()
@@ -700,10 +697,8 @@ def cmd_video(args):
     outdir = os.path.join(ROOT, "output", "video")
     made = []
     for post in targets:
-        cards = _render().render_post(
-            post, book, os.path.join(CARDS_DIR, f"w{post['week']:02d}"))
         out = os.path.join(outdir, f"w{post['week']:02d}_reels.mp4")
-        video.build(cards, out)
+        reels.build(post, book, out)
         made.append(out)
         log.info("  WEEK %02d · %s", post["week"], post["chapter"])
 
