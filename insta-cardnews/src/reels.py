@@ -32,6 +32,12 @@ ANIM = 0.38                 # 글이 나타나는 시간
 TRANS = 0.30                # 장면이 넘어가는 시간
 BRAND = "IT기업에서 하루하루 어휴"
 
+# 디자인마다 짝지은 배경음악 6곡이 한 파일에 30초 간격으로 들어 있습니다.
+# 이 영상을 위해 직접 만든 곡이라 유튜브·인스타 어디서나 쓸 수 있습니다.
+MUSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reels_music.m4a")
+MUSIC_ORDER = ["receipt", "sticky", "phone", "note", "chat", "poster"]
+MUSIC_SLOT = 30
+
 # 회차: (디자인, 색 번호). 이웃한 회차끼리 디자인이 겹치지 않습니다.
 PLAN = {
     1: ("poster", 0), 2: ("sticky", 0), 3: ("note", 0), 4: ("poster", 1),
@@ -695,7 +701,12 @@ def build(post: dict, book: dict, out_path: str) -> str:
     if bgm:
         audio = ["-stream_loop", "-1", "-i", bgm]
         af = ["-af", f"volume={video.BGM_VOLUME},afade=t=out:st={max(0, total - 2):.2f}:d=2"]
+    elif os.path.exists(MUSIC):
+        at = MUSIC_ORDER.index(type(st).__name__.lower()) * MUSIC_SLOT
+        audio = ["-ss", str(at), "-t", f"{total:.2f}", "-i", MUSIC]
+        af = ["-af", f"apad,afade=t=out:st={max(0, total - 1):.2f}:d=1"]
     else:
+        log.warning("음악 파일(src/reels_music.m4a)이 없어 무음 영상으로 만듭니다.")
         # 릴스는 소리 트랙이 없는 영상을 거부할 수 있어 무음 트랙을 넣는다
         audio, af = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"], []
 
@@ -705,7 +716,7 @@ def build(post: dict, book: dict, out_path: str) -> str:
            *audio, "-map", "0:v:0", "-map", "1:a:0", *af,
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
            "-profile:v", "high", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+           "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-t", f"{total:.2f}", "-movflags", "+faststart", tmp]
     with tempfile.TemporaryFile() as err:
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=err)
